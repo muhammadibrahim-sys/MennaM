@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>ليكي إنتي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: #12040e;
+            color: #fff4f7;
+            font-family: Cairo, sans-serif;
+            display: grid;
+            place-items: center;
+            height: 100dvh;
+            overflow: hidden
+        }
+
+        #app {
+            position: relative;
+            width: min(100%, 440px);
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 25%, #8d2455, #3d0b2b 50%, #160720)
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: safe center;
+            gap: 20px;
+            padding: 56px 22px 70px;
+            text-align: center;
+            overflow-y: auto;
+            z-index: 2
+        }
+
+        .screen.on {
+            display: flex;
+            animation: in .6s both
+        }
+
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: scale(.94) translateY(30px)
+            }
+        }
+
+        .heart {
+            width: 130px;
+            aspect-ratio: 1;
+            flex: none;
+            background: radial-gradient(circle at 32% 28%, #fff 0 3%, #ff8fb5 14%, #e0245e 50%, #7a0b35);
+            clip-path: path("M65 120C-25 65 5 5 40 10Q58 13 65 32Q72 13 90 10C125 5 155 65 65 120Z");
+            animation: beat 1.4s infinite
+        }
+
+        .glow {
+            filter: drop-shadow(0 0 28px #ff5c93)
+        }
+
+        @keyframes beat {
+            15% {
+                transform: scale(1.12)
+            }
+
+            30% {
+                transform: scale(1)
+            }
+        }
+
+        h1,
+        h2 {
+            font-family: Amiri, serif;
+            line-height: 1.7;
+            font-size: 1.9rem;
+            white-space: pre-line
+        }
+
+        button {
+            font: 800 1.05rem Cairo;
+            color: #fff;
+            border: 0;
+            border-radius: 99px;
+            cursor: pointer;
+            padding: .55em 1.6em
+        }
+
+        .yes {
+            background: linear-gradient(135deg, #ff4f86, #c2778a);
+            box-shadow: 0 0 30px #ff6b9e99;
+            transition: .4s cubic-bezier(.2, 1.8, .4, 1);
+            max-width: 100%;
+            white-space: nowrap
+        }
+
+        .no {
+            transition: transform .2s;
+            background: #ffffff1f;
+            border: 1px solid #ffffff55;
+            font-size: .95rem;
+            min-height: 44px;
+            flex: none
+        }
+
+        .card {
+            width: 100%;
+            flex: none;
+            background: #ffffff14;
+            border: 1px solid #ffc4d455;
+            border-radius: 28px;
+            padding: 26px 18px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 0 40px #ff5c9340
+        }
+
+        #bars {
+            position: absolute;
+            top: 14px;
+            inset-inline: 14px;
+            display: flex;
+            gap: 4px;
+            z-index: 3
+        }
+
+        #bars i {
+            flex: 1;
+            height: 3px;
+            border-radius: 3px;
+            background: #ffffff33
+        }
+
+        #bars i.done {
+            background: #ffb3c9
+        }
+
+        #clip {
+            background: #000;
+            padding: 0;
+            z-index: 5
+        }
+
+        #clip video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        #clip .back {
+            position: absolute;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            background: #e0245e
+        }
+
+        #fallback .heart {
+            filter: grayscale(.5);
+            animation: sad .5s infinite alternate
+        }
+
+        @keyframes sad {
+            from {
+                transform: rotate(-12deg)
+            }
+
+            to {
+                transform: rotate(12deg)
+            }
+        }
+
+        .float {
+            position: absolute;
+            bottom: -30px;
+            color: #ff86ad;
+            opacity: .6;
+            animation: up linear forwards;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        @keyframes up {
+            to {
+                transform: translateY(-110vh) rotate(40deg);
+                opacity: 0
+            }
+        }
+
+        #letter p {
+            font: 1.25rem/2.1 Amiri, serif;
+            animation: in 1s both;
+            margin-bottom: 14px
+        }
+
+        #sendLove {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: fit-content;
+            max-width: 100%;
+            min-height: 58px;
+            margin: 12px auto 24px;
+            padding: 15px 24px;
+            background: linear-gradient(145deg, rgba(64, 215, 117, .96), rgba(18, 140, 126, .96));
+            border: 1px solid rgba(255, 255, 255, .38);
+            border-radius: 999px;
+            box-shadow: 0 14px 32px rgba(37, 211, 102, .38), 0 4px 12px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .55);
+            text-decoration: none;
+            font-family: Cairo, sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: .1px;
+            animation: in 1s both;
+            transition: transform .25s ease, box-shadow .25s ease, filter .25s ease
+        }
+
+        #sendLove::before {
+            content: '';
+            width: 28px;
+            height: 28px;
+            flex: none;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23128c7e' d='M16 3A13 13 0 0 0 5 22l-2 7 7-2A13 13 0 1 0 16 3Z'/%3E%3Cpath fill='%23fff' d='M12 9c-.5 0-1.3.2-1.8.8-.5.5-1.8 1.8-1.8 4.3 0 2.5 1.9 4.9 2.1 5.2.2.3 3.7 5.9 9.2 8 4.6 1.8 5.5.8 6.5.8 1 0 3.3-1.3 3.7-2.6.5-1.3.5-2.4.3-2.6-.2-.2-.5-.3-1-.5-.5-.3-3.3-1.6-3.8-1.8-.5-.2-.9-.3-1.3.3-.4.5-1.5 1.8-1.8 2.2-.3.4-.7.4-1.2.2-1.6-.6-3.1-1.7-4.3-3.1-.8-1-1.7-2.2-1.9-2.7-.2-.5 0-.8.2-1.1l.8-1c.3-.3.4-.6.6-1 .2-.4.1-.7-.1-1-.1-.3-1.3-3.1-1.8-4.1-.4-.9-.9-.8-1.3-.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+            border-radius: 50%
+        }
+
+        #sendLove:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 18px 38px rgba(37, 211, 102, .48), 0 5px 14px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .65);
+            filter: saturate(1.08) brightness(1.04)
+        }
+
+        #sendLove:active {
+            transform: translateY(0) scale(.98)
+        }
+
+        #sendLove:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px
+        }
+
+        .typing::after {
+            content: '';
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-inline-start: 3px;
+            background: currentColor;
+            vertical-align: -0.12em;
+            animation: caret .7s steps(1) infinite
+        }
+
+        @keyframes caret {
+            50% { opacity: 0 }
+        }
+
+        #mute {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            z-index: 4;
+            font-size: .75rem;
+            background: #0006
+        }
+    </style>
+</head>
+
+<body>
+    <main id="app">
+        <div id="bars"></div>
+        <section class="screen on" id="intro">
+            <div class="glow">
+                <div class="heart"></div>
+            </div>
+            <h1 id="introTitle">في حكاية لسه مخلصتش...</h1>
+            <h2 id="introSub" style="font-size:1.35rem">حكاية فيها زعل، وخناق، وبُعد...
+                بس فيها حب عمره ما انتهى.</h2><button class="yes" id="start">ابدئي الحكاية ❤️</button>
+        </section>
+        <section class="screen" id="quiz">
+            <div class="glow">
+                <div class="heart" style="width:130px;zoom:.7"></div>
+            </div>
+            <div class="card">
+                <h2 id="q"></h2>
+            </div><button class="yes" id="yes">نعم ❤️</button><button class="no" id="no">لا 🙈</button>
+        </section>
+        <section class="screen" id="clip"><video id="video" playsinline></video>
+            <div id="fallback">
+                <div class="heart" style="margin:auto"></div>
+                <h2 id="tease" style="padding:20px"></h2>
+            </div><button class="back" id="back">ارجعي للحكاية ❤️</button>
+        </section>
+        <section class="screen" id="letter"></section>
+        <button id="mute">اكتم الصوت</button>
+    </main>
+    <script>
+        // ===== عدّل الكلام من هنا =====
+        const questions = ['لسه فاكرة كل اللحظات الحلوة اللي بينا؟', 'تفتكري إننا رغم كل الخناقات كنا بنحب بعض؟', 'بتحبيني لسه؟'];
+        const teasing = ['بجد يعني؟ 🥺', 'طب فكري تاني!', 'أنا مش مصدق الإجابة دي 😂', 'القلب بيقول حاجة تانية!', 'طب جربي تدوسي نعم كده!', 'زرار نعم بيكبر أهو 😂', 'هو أنا هفضل أحاول كده كتير؟', 'آخر فرصة يا جميلة ❤️'];
+        const letter = ['عارفة؟', 'إحنا اتخانقنا كتير، وزعلنا من بعض كتير، وفي أوقات كتير بعدنا فيها عن بعض...', 'بس الغريب إننا كل مرة كنا بنرجع لبعض تاني، كأن قلوبنا كانت عارفة طريق الرجوع.', 'ورغم كل اللي حصل، أنا عمري ما بطلت أفكر فيكي، ولا عمري بطلت أحبك.', 'حتى في عز زعلنا، كنتي دايمًا في بالي، وكان جوايا كلام كتير نفسي أقولهولك.', 'وأنا مبسوط إن السنة دي ختمتها معاكي بحاجة حلوة، وإننا هنبدأ سنة جديدة سوا.', 'نفسي السنة الجديدة تبقى مليانة ضحك وذكريات حلوة، ونكون فيها أقرب لبعض من أي وقت فات.', 'ورمضان هيبقى أحلى بوجودك، وبكلامك، وبكل لحظة هتجمعنا فيه.', 'وإن شاء الله رمضان الجاي أبقى معزوم عندك، وآكل من إيدك، ونقعد سوا ونفتكر كل اللي عدينا بيه ونضحك عليه.', 'أنا مش عايز من السنة الجديدة غير إننا نفضل مع بعض، ونحب بعض أكتر، ونكون لبعض مهما حصل.', 'بحبك... وعمري ما بطلت أحبك. ❤️', 'كل سنة وإنتي أجمل حاجة في حياتي ❤️', 'سنة جديدة... وحكاية حب لسه بتكمل. 🌙'];
+        // ===============================
+        const $ = id => document.getElementById(id);
+        let i = 0, nos = 0, muted = false, ac;
+        const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+        async function typeText(el, text, speed = 45) {
+            el.textContent = '';
+            el.setAttribute('aria-label', text);
+            el.classList.add('typing');
+            for (const char of text) {
+                el.textContent += char;
+                await wait(char === '\n' ? speed * 6 : speed);
+            }
+            el.classList.remove('typing');
+        }
+        function note(f, d = 1.5, v = .07, w = 0) { if (!ac || muted) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + w; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d) }
+        function hearts(k) { while (k--) { const h = document.createElement('span'); h.className = 'float'; h.textContent = '♥'; h.style.left = Math.random() * 95 + '%'; h.style.fontSize = 14 + Math.random() * 26 + 'px'; h.style.animationDuration = 4 + Math.random() * 4 + 's'; h.onanimationend = () => h.remove(); $('app').append(h) } }
+        setInterval(() => hearts(1 + Math.floor(nos / 3)), 900);
+        function render() {
+            show('quiz'); $('no').style.transform = ''; $('q').textContent = questions[i];
+            $('bars').innerHTML = questions.map((_, k) => '<i class="' + (k <= i ? 'done' : '') + '"></i>').join('');
+            // كل "لا" تكبّر "نعم" بنسبة 20%
+            $('yes').style.fontSize = 'min(' + 1.05 * 1.2 ** nos + 'rem, 17vw)';
+            $('yes').style.padding = .55 + nos * .12 + 'em 1.2em';
+        }
+        function next() { if (++i < questions.length) render(); else finish() }
+        $('start').onclick = () => { ac = new AudioContext(); render() };
+        $('yes').onclick = () => { [523, 659, 784].forEach((f, k) => note(f, .6, .1, k * .1)); hearts(20); next() };
+        // في آخر سؤال زرار "لا" بيهرب
+        const last = () => i === questions.length - 1;
+        function flee(e) { if (!last()) return; e.preventDefault(); const side = Math.random() < .5 ? -1 : 1; $('no').style.transform = `translate(${side * (60 + Math.random() * 70)}px,${Math.random() * 90 - 30}px)` }
+        $('no').onpointerenter = $('no').onpointerdown = flee;
+        $('no').onclick = e => {
+            if (last()) return flee(e);
+            nos++; show('clip');
+            const v = $('video');
+            const noVideo = () => { v.style.display = 'none'; $('fallback').style.display = 'block' };
+            $('tease').textContent = teasing[(nos - 1) % teasing.length];
+            v.style.display = 'block'; $('fallback').style.display = 'none';
+            v.onerror = noVideo;
+            v.src = 'videos/' + nos + '.mp4'; v.muted = muted;
+            v.play().catch(e => { if (e.name === 'NotSupportedError') noVideo(); else v.controls = true });
+        };
+        $('back').onclick = () => { $('video').pause(); next() };
+        async function finish() {
+            show('letter'); $('bars').innerHTML = '';
+            const box = $('letter'); box.style.justifyContent = 'flex-start';
+            box.innerHTML = '<div class="glow"><div class="heart"></div></div>';
+            await wait(600);
+            for (const text of letter) {
+                const p = document.createElement('p');
+                box.append(p);
+                await typeText(p, text, 35);
+                p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                hearts(3);
+                await wait(700);
+            }
+            const sendLove = document.createElement('a');
+            sendLove.id = 'sendLove';
+            sendLove.className = 'yes';
+            sendLove.textContent = 'ابعتلي ردك دلوقتي';
+            sendLove.href = 'https://wa.me/201283385635?text=' + encodeURIComponent('بحبك يحمودي وعايزه اكمل معاك باقي حياتي');
+            sendLove.target = '_blank';
+            sendLove.rel = 'noopener';
+            box.append(sendLove);
+            sendLove.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        $('mute').onclick = () => { muted = !muted; $('video').muted = muted; $('mute').textContent = muted ? 'شغّل الصوت' : 'اكتم الصوت' };
+
+        const introTitle = $('introTitle');
+        const introSub = $('introSub');
+        const introTitleText = introTitle.textContent.trim();
+        const introSubText = introSub.textContent.trim();
+        (async () => {
+            await typeText(introTitle, introTitleText, 55);
+            await wait(350);
+            await typeText(introSub, introSubText, 35);
+        })();
+    </script>
+</body>
+
+</html>
